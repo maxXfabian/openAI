@@ -2,24 +2,500 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <title>Basis Kategorie</title>
-    <meta name="description" content="Standardbeschreibung für eine Produktkategorie." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>maxxpromo Kategorie-Template</title>
+    <meta
+      name="description"
+      content="Platzhalterbeschreibung für eine moderne maxxpromo.ch Kategorieseite."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        --mp-navy: #182548;
+        --mp-orange: #ff6a3d;
+        --mp-ice: #f2f6fb;
+        --mp-cloud: #ffffff;
+        --mp-slate: #465068;
+        --mp-gradient: linear-gradient(140deg, rgba(24, 37, 72, 0.92), rgba(32, 48, 96, 0.75));
+      }
+
+      body.mp-page {
+        margin: 0;
+        background: var(--mp-ice);
+        color: var(--mp-slate);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", "Inter", sans-serif;
+        color: var(--mp-navy);
+        margin: 0 0 0.75rem;
+        line-height: 1.15;
+      }
+
+      p {
+        line-height: 1.65;
+        margin: 0 0 1rem;
+      }
+
+      a {
+        color: var(--mp-orange);
+      }
+
+      .mp-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background: var(--mp-orange);
+        color: var(--mp-cloud);
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 12px 24px rgba(255, 106, 61, 0.26);
+      }
+
+      .mp-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(255, 106, 61, 0.32);
+      }
+
+      .mp-button--inverse {
+        background: var(--mp-cloud);
+        color: var(--mp-navy);
+        box-shadow: 0 12px 24px rgba(24, 37, 72, 0.15);
+      }
+
+      .mp-hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 3rem;
+        padding: 5rem clamp(1.5rem, 4vw, 4rem);
+        background: var(--mp-gradient);
+        color: var(--mp-cloud);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mp-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 60%);
+        pointer-events: none;
+      }
+
+      .mp-hero__content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .mp-hero__content h1 {
+        color: var(--mp-cloud);
+        font-size: clamp(2.25rem, 4vw, 3.1rem);
+        letter-spacing: -0.02em;
+      }
+
+      .mp-hero__lead {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.05rem;
+        max-width: 38ch;
+      }
+
+      .mp-eyebrow {
+        font-size: 0.9rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .mp-usp-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .mp-usp-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .mp-usp-list li::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--mp-orange);
+        margin-top: 0.4rem;
+      }
+
+      .mp-hero__visual {
+        position: relative;
+        border-radius: 32px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.24);
+      }
+
+      .mp-ai-image__media {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+      }
+
+      .mp-ai-image__caption {
+        padding: 1.5rem;
+        background: rgba(0, 0, 0, 0.45);
+        color: rgba(255, 255, 255, 0.92);
+        display: grid;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      .mp-ai-label {
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin: 0;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .mp-ai-text {
+        margin: 0 0 0.4rem;
+      }
+
+      .mp-section {
+        padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+      }
+
+      .mp-section--intro {
+        background: var(--mp-cloud);
+      }
+
+      .mp-section__content {
+        max-width: 920px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .mp-stats {
+        margin-top: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .mp-stat-card {
+        background: linear-gradient(135deg, rgba(24, 37, 72, 0.06), rgba(24, 37, 72, 0.15));
+        padding: 1.8rem 1.4rem;
+        border-radius: 24px;
+        text-align: center;
+      }
+
+      .mp-stat-card__value {
+        display: block;
+        font-size: 2rem;
+        color: var(--mp-navy);
+      }
+
+      .mp-stat-card__label {
+        font-size: 0.95rem;
+        color: var(--mp-slate);
+      }
+
+      .mp-section--highlights {
+        background: var(--mp-ice);
+      }
+
+      .mp-section__title {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .mp-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.8rem;
+      }
+
+      .mp-card {
+        background: var(--mp-cloud);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 16px 42px rgba(24, 37, 72, 0.12);
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .mp-card--accent {
+        background: linear-gradient(135deg, rgba(255, 106, 61, 0.1), rgba(255, 106, 61, 0.2));
+        box-shadow: 0 18px 46px rgba(255, 106, 61, 0.18);
+      }
+
+      .mp-card ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      .mp-section--showcase {
+        background: var(--mp-cloud);
+      }
+
+      .mp-showcase {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .mp-showcase__list {
+        padding-left: 1.4rem;
+      }
+
+      .mp-section--cta {
+        background: var(--mp-navy);
+        color: var(--mp-cloud);
+      }
+
+      .mp-cta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.8rem;
+        align-items: center;
+      }
+
+      .mp-cta__content h2 {
+        color: var(--mp-cloud);
+      }
+
+      .mp-cta__action {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .mp-section--faq {
+        background: var(--mp-ice);
+      }
+
+      .mp-faq {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .mp-faq__item {
+        background: var(--mp-cloud);
+        border-radius: 20px;
+        padding: 1.8rem;
+        box-shadow: 0 12px 32px rgba(24, 37, 72, 0.08);
+      }
+
+      .mp-footer {
+        padding: 2rem;
+        text-align: center;
+        font-size: 0.9rem;
+        color: rgba(24, 37, 72, 0.68);
+      }
+
+      @media (max-width: 720px) {
+        .mp-cta__action {
+          justify-content: center;
+        }
+
+        .mp-hero__content {
+          align-items: center;
+          text-align: center;
+        }
+
+        .mp-hero__content p,
+        .mp-hero__content ul {
+          max-width: none;
+        }
+      }
+    </style>
   </head>
-  <body>
-    <header>
-      <h1 class="hero">Hauptüberschrift für die Kategorie</h1>
-      <p class="intro">Hier steht ein kurzer Einleitungstext, der die Besonderheiten erklärt.</p>
-    </header>
-    <section id="content">
-      <h2>Beliebte Produkte</h2>
-      <p>Unsere Auswahl überzeugt durch Qualität und faire Preise.</p>
-      <ul>
-        <li>Produkt A</li>
-        <li>Produkt B</li>
-      </ul>
+  <body class="mp-page">
+    <section class="mp-hero">
+      <div class="mp-hero__content">
+        <p class="mp-eyebrow">Inspiration für Promotion &amp; Merch</p>
+        <h1>Frischer Titel für die Produktkategorie</h1>
+        <p class="mp-hero__lead">
+          Ein aufmerksamkeitsstarker Einleitungstext zeigt in zwei Sätzen, welchen Mehrwert die Kategorie für Marketing-Teams
+          und Unternehmen bietet.
+        </p>
+        <ul class="mp-usp-list">
+          <li>USP mit klarer Mehrwertaussage für Unternehmen</li>
+          <li>USP mit Fokus auf Beratung, Qualität oder Nachhaltigkeit</li>
+          <li>USP, der Geschwindigkeit oder Individualisierung betont</li>
+        </ul>
+        <a class="mp-button" href="__CATEGORY_CTA_URL__">Jetzt Sortiment entdecken</a>
+      </div>
+      <figure class="mp-hero__visual mp-ai-image" data-ai-image-slot="hero" data-ai-final-prompt="__AI_SLOT_hero_PROMPT__">
+        <img
+          class="mp-ai-image__media"
+          data-ai-slot="hero"
+          src="__AI_SLOT_hero_IMAGE_URL__"
+          alt="__AI_SLOT_hero_IMAGE_ALT__"
+        />
+        <figcaption class="mp-ai-image__caption">
+          <p class="mp-ai-label">KI-Bildbeschreibung</p>
+          <p class="mp-ai-text" data-ai-slot="hero" data-ai-slot-field="prompt">
+            Beschreibe hier das Hero-Motiv mit Szene, Stimmung und Produktinszenierung.
+          </p>
+          <p class="mp-ai-label">Stil &amp; Technik</p>
+          <p class="mp-ai-text" data-ai-slot="hero" data-ai-slot-field="style">
+            Notiere gewünschte Stilhinweise wie Studiofotografie, Mock-up oder 3D-Render.
+          </p>
+          <p class="mp-ai-label">Alt-Text</p>
+          <p class="mp-ai-text" data-ai-slot="hero" data-ai-slot-field="alt">
+            Kurzer barrierefreier Alternativtext für das Hero-Bild.
+          </p>
+        </figcaption>
+      </figure>
     </section>
-    <footer>
-      <p>© 2025 Beispielshop</p>
+
+    <section class="mp-section mp-section--intro">
+      <div class="mp-section__content">
+        <h2>Warum die Kategorie begeistert</h2>
+        <p>
+          Beschreibe hier, wie maxxpromo Unternehmen unterstützt, welches Bedürfnis die Kategorie löst und welche Ergebnisse
+          Kund:innen erwarten dürfen.
+        </p>
+        <div class="mp-stats">
+          <div class="mp-stat-card">
+            <strong class="mp-stat-card__value">48h</strong>
+            <span class="mp-stat-card__label">Express-Branding</span>
+          </div>
+          <div class="mp-stat-card">
+            <strong class="mp-stat-card__value">100%</strong>
+            <span class="mp-stat-card__label">Individuelle Beratung</span>
+          </div>
+          <div class="mp-stat-card">
+            <strong class="mp-stat-card__value">360°</strong>
+            <span class="mp-stat-card__label">Full-Service Betreuung</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section mp-section--highlights">
+      <h2 class="mp-section__title">Highlights &amp; Anwendungsszenarien</h2>
+      <div class="mp-cards">
+        <article class="mp-card">
+          <h3>Highlight 1</h3>
+          <p>Beschreibe ein konkretes Einsatzszenario mit Fokus auf Branding und Nutzen.</p>
+          <ul>
+            <li>Bulletpoint mit messbarem Vorteil</li>
+            <li>Bulletpoint mit Service-Aspekt</li>
+          </ul>
+        </article>
+        <article class="mp-card">
+          <h3>Highlight 2</h3>
+          <p>Zeige, wie Unternehmen die Kategorie für Kampagnen einsetzen.</p>
+          <ul>
+            <li>Bulletpoint zur Personalisierung</li>
+            <li>Bulletpoint zum nachhaltigen Eindruck</li>
+          </ul>
+        </article>
+        <article class="mp-card mp-card--accent">
+          <h3>Highlight 3</h3>
+          <p>Positioniere ein Premium-Feature oder Branchenbeispiel.</p>
+          <ul>
+            <li>Bulletpoint mit emotionalem Nutzen</li>
+            <li>Bulletpoint zur Verfügbarkeit</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="mp-section mp-section--showcase">
+      <div class="mp-showcase">
+        <figure class="mp-showcase__visual mp-ai-image" data-ai-image-slot="showcase" data-ai-final-prompt="__AI_SLOT_showcase_PROMPT__">
+          <img
+            class="mp-ai-image__media"
+            data-ai-slot="showcase"
+            src="__AI_SLOT_showcase_IMAGE_URL__"
+            alt="__AI_SLOT_showcase_IMAGE_ALT__"
+          />
+          <figcaption class="mp-ai-image__caption">
+            <p class="mp-ai-label">KI-Bildbeschreibung</p>
+            <p class="mp-ai-text" data-ai-slot="showcase" data-ai-slot-field="prompt">
+              Beschreibe das Produkt- oder Anwendungsmotiv inklusive Setting und Zielgruppe.
+            </p>
+            <p class="mp-ai-label">Stil &amp; Technik</p>
+            <p class="mp-ai-text" data-ai-slot="showcase" data-ai-slot-field="style">
+              Ergänze Angaben zu Licht, Perspektive oder Render-Stil.
+            </p>
+            <p class="mp-ai-label">Alt-Text</p>
+            <p class="mp-ai-text" data-ai-slot="showcase" data-ai-slot-field="alt">
+              Alternativtext für das Showcase-Bild.
+            </p>
+          </figcaption>
+        </figure>
+        <div class="mp-showcase__content">
+          <h2>Produkte im Rampenlicht</h2>
+          <p>
+            Stelle Bestseller, Sets oder Bundle-Ideen vor und zeige den Mehrwert für Marketing-Teams, HR-Abteilungen oder Event-Profis.
+          </p>
+          <ol class="mp-showcase__list">
+            <li>Produktidee 1 mit kurzer Beschreibung</li>
+            <li>Produktidee 2 mit Fokus auf Personalisierung</li>
+            <li>Produktidee 3 mit logistischem Vorteil</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section mp-section--cta">
+      <div class="mp-cta">
+        <div class="mp-cta__content">
+          <h2>Beratung anfragen</h2>
+          <p>
+            Fördere den Kontakt zum maxxpromo Team und erwähne Servicelevel, Muster und persönliche Betreuung – ideal für Marketing- und Beschaffungsteams.
+          </p>
+        </div>
+        <div class="mp-cta__action">
+          <a class="mp-button mp-button--inverse" href="__CATEGORY_CTA_URL__">Jetzt Beratung sichern</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mp-section mp-section--faq">
+      <h2 class="mp-section__title">FAQ zur Kategorie</h2>
+      <div class="mp-faq">
+        <article class="mp-faq__item">
+          <h3>Frage 1</h3>
+          <p>Gib eine präzise Antwort, die Kund:innen bei der Entscheidung hilft.</p>
+        </article>
+        <article class="mp-faq__item">
+          <h3>Frage 2</h3>
+          <p>Betone Service, Qualität oder Nachhaltigkeit und verweise auf die Beratungsoption.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="mp-footer">
+      <p>maxxpromo.ch – Ideen für wirkungsvolle Markenmomente</p>
     </footer>
   </body>
 </html>

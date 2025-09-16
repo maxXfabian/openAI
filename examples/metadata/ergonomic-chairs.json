@@ -15,5 +15,11 @@
     "BackSupport Air",
     "OfficeEase Deluxe"
   ],
-  "language": "de"
+  "language": "de",
+  "brand": "maxxpromo",
+  "call_to_action_label": "Jetzt Arbeitsplatz upgraden",
+  "call_to_action_url": "https://www.maxxpromo.ch/ergonomische-buerostuehle",
+  "image_style": "Luftiges Tageslicht, moderne Office-Architektur, warme Holz- und Stoffakzente",
+  "color_palette": ["#182548", "#ff6a3d", "#f0f4f8"],
+  "campaign_goal": "Ergonomie-Beratungstermine für HR-Teams generieren"
 }

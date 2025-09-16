@@ -146,7 +146,9 @@ class RewriteSettings:
         skip_if_all_caps: bool = True,
     ) -> None:
         self.min_length = min_length
-        self.skip_tags = {tag.lower() for tag in (skip_tags or [])}
+        default_skip_tags = {"script", "style"}
+        provided_tags = {tag.lower() for tag in (skip_tags or [])}
+        self.skip_tags = default_skip_tags | provided_tags
         self.skip_paths = [tuple(path) for path in (skip_paths or [])]
         self.skip_if_contains = [needle for needle in (skip_if_contains or [])]
         self.skip_if_matches = [re.compile(pattern) for pattern in (skip_if_matches or [])]

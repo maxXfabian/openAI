@@ -16,5 +16,10 @@
     "Aurora Nova 16"
   ],
   "language": "de",
-  "brand": "TechPulse"
+  "brand": "TechPulse",
+  "call_to_action_label": "Jetzt Konfiguration starten",
+  "call_to_action_url": "https://www.maxxpromo.ch/gaming-laptops",
+  "image_style": "Cinematic Studio Light mit futuristischen Hologramm-Elementen",
+  "color_palette": ["#182548", "#ff6a3d", "#e5ecff"],
+  "campaign_goal": "Mehr Demo-Termine mit dem Sales-Team generieren"
 }

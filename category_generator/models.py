@@ -20,6 +20,11 @@ class CategoryMetadata:
     language: str = "de"
     products: List[str] = field(default_factory=list)
     brand: Optional[str] = None
+    color_palette: List[str] = field(default_factory=list)
+    image_style: Optional[str] = None
+    call_to_action_label: Optional[str] = None
+    call_to_action_url: Optional[str] = None
+    campaign_goal: Optional[str] = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "CategoryMetadata":
@@ -32,6 +37,7 @@ class CategoryMetadata:
         keywords = _normalize_list(data.get("keywords"))
         usp = _normalize_list(data.get("unique_selling_points") or data.get("usp"))
         products = _normalize_list(data.get("products"))
+        color_palette = _normalize_list(data.get("color_palette") or data.get("brand_colors"))
         return cls(
             slug=str(data["slug"]).strip(),
             name=str(data["name"]).strip(),
@@ -43,6 +49,11 @@ class CategoryMetadata:
             language=(str(data.get("language", "de")).strip() or "de"),
             products=products,
             brand=_optional_string(data.get("brand")),
+            color_palette=color_palette,
+            image_style=_optional_string(data.get("image_style")),
+            call_to_action_label=_optional_string(data.get("call_to_action_label")),
+            call_to_action_url=_optional_string(data.get("call_to_action_url")),
+            campaign_goal=_optional_string(data.get("campaign_goal")),
         )
 
 
@@ -120,6 +131,7 @@ class GenerationResult:
 
     html: str
     reports: Sequence[RewriteReport]
+    image_reports: Sequence["ImageGenerationReport"] = field(default_factory=tuple)
 
     def stats(self) -> dict:
         summary = {"rewritten": 0, "skipped": 0, "error": 0, "dry_run": 0}
@@ -129,6 +141,35 @@ class GenerationResult:
                 summary[status] = 0
             summary[status] += 1
         return summary
+
+    def image_stats(self) -> dict:
+        summary: dict[str, int] = {}
+        for report in self.image_reports:
+            summary.setdefault(report.status, 0)
+            summary[report.status] += 1
+        return summary
+
+
+@dataclass
+class ImageGenerationReport:
+    """Report entry describing the outcome of image generation for a slot."""
+
+    slot: str
+    prompt: str
+    alt_text: str
+    status: str
+    image_url: Optional[str] = None
+    reason: Optional[str] = None
+
+    def preview(self, limit: int = 160) -> dict:
+        return {
+            "slot": self.slot,
+            "status": self.status,
+            "reason": self.reason,
+            "prompt": _truncate(self.prompt, limit),
+            "alt_text": _truncate(self.alt_text, limit),
+            "image_url": self.image_url,
+        }
 
 
 def _truncate(value: str, limit: int) -> str:

@@ -1,0 +1,25 @@
+{
+  "slug": "gaming-laptops",
+  "name": "Gaming Laptops",
+  "description": "Leistungsstarke Notebooks für anspruchsvolle Gamerinnen und Gamer.",
+  "keywords": ["gaming laptop", "RTX", "High-End Notebook"],
+  "target_audience": "PC-Spielerinnen und Spieler, die maximale FPS suchen",
+  "tone_of_voice": "dynamisch",
+  "unique_selling_points": [
+    "Aktuelle NVIDIA RTX Grafikchips",
+    "Hochauflösende 240 Hz Displays",
+    "Optimierte Kühlung für lange Gaming-Sessions"
+  ],
+  "products": [
+    "XtremeFire Pro 17",
+    "ShadowBlade X15",
+    "Aurora Nova 16"
+  ],
+  "language": "de",
+  "brand": "TechPulse",
+  "call_to_action_label": "Jetzt Konfiguration starten",
+  "call_to_action_url": "https://www.maxxpromo.ch/gaming-laptops",
+  "image_style": "Cinematic Studio Light mit futuristischen Hologramm-Elementen",
+  "color_palette": ["#182548", "#ff6a3d", "#e5ecff"],
+  "campaign_goal": "Mehr Demo-Termine mit dem Sales-Team generieren"
+}

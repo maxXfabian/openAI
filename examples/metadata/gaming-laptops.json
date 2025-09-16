@@ -1,0 +1,20 @@
+{
+  "slug": "gaming-laptops",
+  "name": "Gaming Laptops",
+  "description": "Leistungsstarke Notebooks für anspruchsvolle Gamerinnen und Gamer.",
+  "keywords": ["gaming laptop", "RTX", "High-End Notebook"],
+  "target_audience": "PC-Spielerinnen und Spieler, die maximale FPS suchen",
+  "tone_of_voice": "dynamisch",
+  "unique_selling_points": [
+    "Aktuelle NVIDIA RTX Grafikchips",
+    "Hochauflösende 240 Hz Displays",
+    "Optimierte Kühlung für lange Gaming-Sessions"
+  ],
+  "products": [
+    "XtremeFire Pro 17",
+    "ShadowBlade X15",
+    "Aurora Nova 16"
+  ],
+  "language": "de",
+  "brand": "TechPulse"
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "ergonomische-buerostuehle",
+  "name": "Ergonomische Bürostühle",
+  "description": "Bequeme und rückenfreundliche Sitzlösungen für produktives Arbeiten.",
+  "keywords": ["ergonomischer Bürostuhl", "Lordosenstütze", "Homeoffice"],
+  "target_audience": "Menschen im Büro und im Homeoffice",
+  "tone_of_voice": "beratend",
+  "unique_selling_points": [
+    "Individuell einstellbare Sitzhöhe",
+    "Atmungsaktive Mesh-Rückenlehne",
+    "Geprüfte Qualität nach DIN EN 1335"
+  ],
+  "products": [
+    "ComfortFlex Pro",
+    "BackSupport Air",
+    "OfficeEase Deluxe"
+  ],
+  "language": "de"
+}

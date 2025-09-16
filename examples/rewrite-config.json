@@ -1,0 +1,8 @@
+{
+  "min_length": 8,
+  "skip_tags": ["script", "style", "footer"],
+  "skip_paths": ["html/body/footer"],
+  "skip_if_contains": ["©"],
+  "skip_if_matches": ["^[0-9A-Z]{2,}$"],
+  "skip_if_all_caps": true
+}
